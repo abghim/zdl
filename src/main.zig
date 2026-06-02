@@ -7,8 +7,10 @@ const sdl = zdl.sdl;
 pub fn main(init: std.process.Init) !void {
      _ = init.io;
      
-     const win = try zdl.Window.new(1440, 837);
+     var win = try zdl.Window.new(1440, 837);
+     defer win.deinit();
      var ren = try zdl.Renderer.new(win);
+     defer ren.deinit();
 
      try zdl.init();
 
@@ -24,7 +26,12 @@ pub fn main(init: std.process.Init) !void {
 
 
          ren.fill(zdl.Color.hex(0x14191f));
-         ren.line(zdl.Color.rgb(255, 255, 0), &.{10,10}, &.{300, 400});
+
+         ren.rect_filled(zdl.Color.hex(0xf4d35e), &.{ 40, 40 }, &.{ 240, 220 });
+         ren.rect_filled(zdl.Color.hex(0xee964b), &.{ 520, 220 }, &.{ 320, 40 });
+         ren.rect_filled(zdl.Color.hex(0xf95738), &.{ 40, 520 }, &.{ 240, 340 });
+         ren.rect_filled(zdl.Color.hex(0x0d3b66), &.{ 520, 520 }, &.{ 320, 340 });
+
          ren.update();
      }
 

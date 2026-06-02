@@ -49,13 +49,39 @@ pub const Renderer = struct {
         sdl.SDL_DestroyRenderer(self.raw);
     }
 
-    pub fn line(self: *Renderer, color: Color, v1: []const i32, v2: []const i32) void {
-        _ =sdl.SDL_SetRenderDrawColor(self.raw, color.r, color.g, color.b, 1.0);
+    fn setcolor(self: *Renderer, color: Color) void {
+        _ =sdl.SDL_SetRenderDrawColor(self.raw, color.r, color.g, color.b, 255);
+    }
+
+    fn _line(self: *Renderer, v1: []const i32, v2: []const i32) void {
         _=sdl.SDL_RenderDrawLine(self.raw, v1[0], v1[1], v2[0], v2[1]);
     }
 
+    pub fn line(self: *Renderer, color: Color, v1: []const i32, v2: []const i32) void {
+        self.setcolor(color);
+        _=sdl.SDL_RenderDrawLine(self.raw, v1[0], v1[1], v2[0], v2[1]);
+    }
+
+    pub fn rect(self: *Renderer, color: Color, v1: []const i32, v2: []const i32) void {
+        self.setcolor(color);
+        _=sdl.SDL_RenderDrawRect(self.raw, &sdl.struct_SDL_Rect {.x = v1[0], .y = v1[1], .w = v2[0]-v1[0], .h = v2[1]-v1[1]});
+    }
+
+
+    pub fn rect_filled(self: *Renderer, color: Color, v1: []const i32, v2: []const i32) void {
+        self.setcolor(color);
+        const x1 = @min(v1[0], v2[0]);
+        const x2 = @max(v1[0], v2[0]);
+        const y2 = @max(v1[1], v2[1]);
+        var y = @min(v1[1], v2[1]);
+
+        while (y < y2) : (y += 1) {
+            self._line(&.{ x1, y }, &.{ x2, y });
+        }
+    }
+
     pub fn fill(self: *Renderer, color: Color) void {
-        _=sdl.SDL_SetRenderDrawColor(self.raw, color.r, color.g, color.b, 1.0);
+        self.setcolor(color);
         _=sdl.SDL_RenderClear(self.raw);
     }
 
