@@ -2,7 +2,6 @@ const std = @import("std");
 const Io = std.Io;
 
 const zdl = @import("zdl");
-const sdl = zdl.sdl;
 
 pub fn main(init: std.process.Init) !void {
      _ = init.io;
@@ -18,7 +17,7 @@ pub fn main(init: std.process.Init) !void {
 
      while (running) {
          while (zdl.Event.poll()) |event| switch (event.type) {
-             sdl.SDL_QUIT => {
+             zdl.Event.QUIT => {
                  running = false;
              },
              else => {},
