@@ -13,6 +13,7 @@ pub fn main(init: std.process.Init) !void {
 
      try zdl.init();
 
+     var font = try zdl.Font.new("/Users/aiden/.local/share/fonts/Chomsky.otf", 151);
      var running: bool = true;
 
      while (running) {
@@ -30,8 +31,10 @@ pub fn main(init: std.process.Init) !void {
          ren.rect_filled(zdl.Color.hex(0xee964b), &.{ 520, 220 }, &.{ 320, 40 });
          ren.rect_filled(zdl.Color.hex(0xf95738), &.{ 40, 520 }, &.{ 240, 340 });
          ren.rect_filled(zdl.Color.hex(0x0d3b66), &.{ 520, 520 }, &.{ 320, 340 });
+         
+          ren.text(zdl.Color.hex(0xffffff), &font, "The New York Times", &.{200, 300});
 
-         ren.update();
+          ren.update();
      }
 
 }
