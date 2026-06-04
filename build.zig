@@ -10,11 +10,11 @@ pub fn build(b: *std.Build) void {
         .optimize = optimize,
     });
 
-    sdl_translate.addIncludePath(.{ .cwd_relative = "/opt/homebrew/include/SDL2" });
+    sdl_translate.linkSystemLibrary("SDL2_ttf", .{});
 
     const sdl_module = sdl_translate.createModule();
 
-    const zdl_module = b.createModule(.{
+    const zdl_module = b.addModule("zdl", .{
         .root_source_file = b.path("src/root.zig"),
         .target = target,
         .optimize = optimize,
@@ -41,8 +41,6 @@ pub fn build(b: *std.Build) void {
         }),
     });
 
-    exe.root_module.addLibraryPath(.{ .cwd_relative = "/opt/homebrew/lib" });
-    exe.root_module.linkSystemLibrary("SDL2", .{});
     exe.root_module.link_libc = true;
 
     b.installArtifact(exe);
